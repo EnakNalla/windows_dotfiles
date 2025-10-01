@@ -159,4 +159,28 @@ function killPort {
   }
 }
 
+function rm {
+    param
+    (
+        [Paramater(Mandatory=$true, ValueFromPipeline=$true, Position=0)]
+        [string[]]$path
+    )
+
+    proccess {
+        foreach ($item in $path) {
+            if (Test-Path $item) {
+                Remove-Item -Recurse -Force -Path $item -ErrorAction SilentlyContinue
+            }
+        }
+    }
+}
+
+function touch {
+    param(
+    [string]$filePath
+    )
+
+    New-Item -ItemType File -Path $filePath -Force | Out-Null
+}
+
 Set-Alias -Name c -Value clear

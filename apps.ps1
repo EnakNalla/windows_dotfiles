@@ -1,7 +1,14 @@
 $scoopPkgs = @(
+    #utils
+    "7zip"
+
+    # cli
     "git"
-    "gh" # gh cli
+    "gh"
     "oh-my-posh"
+
+    # tui
+    "lazygit"
 
     # cmdline tools
     "ripgrep"
@@ -17,14 +24,23 @@ $scoopPkgs = @(
 
     # apps
     "zed-nightly" # vscode-like editor with great vim
-    "librewolf"
+    "zen-nightly"
     "powertoys"
 
+    "neovim"
+    "tree-sitter"
+
+    # fonts
     "JetBrainsMono-NF-Mono"
+
+    # coding
+    "nodejs-lts"
+    "rust"
+    "dotnet-sdk"
 )
 
 $wingetPkgs = @(
-    "Microsoft.VisualStudio.2022.Community"
+    '-e --id Microsoft.VisualStudio.2022.BuildTools --override "--add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended'
 )
 
 $pwshModules = @(
